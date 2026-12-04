@@ -1,1 +1,136 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutoVideo AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1c;color:white;font-family:Arial,sans-serif}
+header{padding:17px;background:#111a31;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #293653}
+.logo{font-size:22px;font-weight:bold;color:#8da1ff}
+button,select,textarea{font:inherit}
+.login{background:white;color:#10182d;border:0;padding:10px 13px;border-radius:9px;font-weight:bold}
+main{max-width:720px;margin:35px auto;padding:0 15px}
+.hero{text-align:center;margin-bottom:25px}
+h1{font-size:32px;margin-bottom:8px}
+.hero p{color:#b9c4df;line-height:1.5}
+.panel{background:#141e36;border:1px solid #2c3b5e;border-radius:16px;padding:20px}
+label{display:block;margin:17px 0 8px;font-weight:bold}
+textarea,select{width:100%;padding:13px;background:#0b1429;border:1px solid #364666;border-radius:9px;color:white}
+textarea{min-height:115px;resize:vertical}
+.generate{width:100%;padding:16px;margin-top:22px;background:linear-gradient(90deg,#586eff,#9a60f6);border:0;border-radius:10px;color:white;font-size:17px;font-weight:bold}
+#message{margin-top:16px;color:#b9c8ff;line-height:1.5}
+.note{font-size:13px;color:#aab5d0;line-height:1.6;margin-top:15px}
+footer{text-align:center;padding:25px;color:#8491ad;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✨ AutoVideo AI</div>
+<button class="login" onclick="login()">Continue with Google</button>
+</header>
+
+<main>
+<div class="hero">
+<h1>AI Video Generator</h1>
+<p>Turn your imagination into videos with AI voice.</p>
+</div>
+
+<div class="panel">
+<h2>Create Your Video 🎬</h2>
+
+<label for="prompt">Describe Your Video</label>
+<textarea id="prompt" placeholder="Example: Create a cinematic story about a magical forest..."></textarea>
+
+<label for="duration">Video Duration</label>
+<select id="duration">
+<option value="1">1 Minute</option>
+<option value="2">2 Minutes</option>
+<option value="3">3 Minutes</option>
+<option value="5">5 Minutes</option>
+<option value="10">10 Minutes</option>
+<option value="15">15 Minutes</option>
+<option value="20">20 Minutes</option>
+<option value="25">25 Minutes</option>
+<option value="30">30 Minutes</option>
+</select>
+
+<label for="language">Video Language</label>
+<select id="language">
+<option value="all">All Languages</option>
+<option value="Hindi">Hindi</option>
+<option value="English">English</option>
+<option value="Spanish">Spanish</option>
+<option value="French">French</option>
+<option value="Arabic">Arabic</option>
+<option value="Other">Other</option>
+</select>
+
+<label for="ratio">Select Video Ratio</label>
+<select id="ratio">
+<option value="16:9">16:9 - YouTube Landscape</option>
+<option value="9:16">9:16 - Shorts / Reels</option>
+<option value="1:1">1:1 - Square Video</option>
+</select>
+
+<label for="quality">Video Quality</label>
+<select id="quality">
+<option value="720p">HD 720p</option>
+<option value="1080p">Full HD 1080p</option>
+<option value="4K">4K Ultra HD</option>
+</select>
+
+<label for="voice">AI Voice</label>
+<select id="voice">
+<option value="on">Voice ON</option>
+<option value="off">Voice OFF</option>
+</select>
+
+<button class="generate" onclick="generateVideo()">✨ Generate AI Video</button>
+<div id="message"></div>
+
+<p class="note">
+Choose your prompt, duration, language, ratio and quality.
+Actual AI generation and Google sign-in will be connected after backend setup.
+</p>
+</div>
+</main>
+
+<footer>© 2026 AutoVideo AI | Create Your Imagination</footer>
+
+<script>
+function login(){
+ document.getElementById("message").textContent =
+ "Google Login will be connected securely in the next setup step.";
+}
+
+function generateVideo(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const message=document.getElementById("message");
+
+ if(!prompt){
+  message.textContent="Please enter your video idea first.";
+  return;
+ }
+
+ const duration=document.getElementById("duration").value;
+ const language=document.getElementById("language").value;
+ const ratio=document.getElementById("ratio").value;
+ const quality=document.getElementById("quality").value;
+ const voice=document.getElementById("voice").value;
+
+ message.textContent=
+ "Your video settings are ready! Duration: "+duration+
+ " minutes | Language: "+language+
+ " | Ratio: "+ratio+
+ " | Quality: "+quality+
+ " | Voice: "+voice+
+ ". AI generation will be connected after backend setup.";
+}
+</script>
+</body>
+  </html>
+
