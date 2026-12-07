@@ -106,7 +106,6 @@ function login(){
  document.getElementById("message").textContent =
  "Google Login will be connected securely in the next setup step.";
 }
-
 function generateVideo(){
  const prompt=document.getElementById("prompt").value.trim();
  const message=document.getElementById("message");
@@ -115,6 +114,10 @@ function generateVideo(){
   message.textContent="Please enter your video idea first.";
   return;
  }
+
+ message.textContent="Your request is ready. Real AI video generation is not connected yet. No video has been created.";
+}
+
 
  const duration=document.getElementById("duration").value;
  const language=document.getElementById("language").value;
